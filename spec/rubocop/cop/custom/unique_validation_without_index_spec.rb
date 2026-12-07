@@ -100,6 +100,30 @@ RSpec.describe RuboCop::Cop::Custom::UniqueValidationWithoutIndex, :config do
     RUBY
   end
 
+  context 'with AllowedColumns' do
+    let(:cop_config) { { 'AllowedColumns' => ['accounts.seat', 'accounts.ref'] } }
+
+    it 'accepts a validation of an allowed column and flags another in the same file' do
+      expect_offense(<<~RUBY)
+        class Account < ApplicationRecord
+          validates :seat, uniqueness: { scope: :team_id }
+          validates :owner_id, uniqueness: true
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Uniqueness validation should have a unique index on the database column.
+        end
+      RUBY
+    end
+
+    it 'flags the same column of another table' do
+      expect_offense(<<~RUBY)
+        class Entry < ApplicationRecord
+          self.table_name = 'audit.entries'
+          validates :ref, uniqueness: true
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Uniqueness validation should have a unique index on the database column.
+        end
+      RUBY
+    end
+  end
+
   it 'reads db/structure.sql again when it changes' do
     expect_offense(<<~RUBY)
       class Account < ApplicationRecord
