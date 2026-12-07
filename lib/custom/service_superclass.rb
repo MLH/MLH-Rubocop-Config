@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'app_directory'
+
 module RuboCop
   module Cop
     module Custom
@@ -8,6 +10,9 @@ module RuboCop
       # `call` are reported, so a diff that adds either one is flagged on the line it adds.
       # A class named in AllowedClasses is left alone.
       class ServiceSuperclass < Base
+        include AppDirectory
+
+        DIRECTORY = 'app/services'
         MSG = 'Inherit from ApplicationService instead of hand-rolling the entry point on a plain class.'
         ENTRY_POINTS = [:call, :call!].freeze
 

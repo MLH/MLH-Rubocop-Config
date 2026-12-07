@@ -3,6 +3,7 @@
 require 'digest'
 require 'pathname'
 require 'rubocop-rails'
+require_relative 'app_directory'
 
 module RuboCop
   module Cop
@@ -16,6 +17,10 @@ module RuboCop
       #   # bad - accounts has no unique index on email
       #   validates :email, uniqueness: true
       class UniqueValidationWithoutIndex < RuboCop::Cop::Rails::UniqueValidationWithoutIndex
+        include AppDirectory
+
+        DIRECTORY = 'app/models'
+
         # db/structure.sql in the shape the Rails cop reads from db/schema.rb.
         class Schema
           NAME = /((?:\w+\.)?"?\w+"?)/
