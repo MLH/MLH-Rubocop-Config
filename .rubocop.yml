@@ -169,17 +169,11 @@ Custom/RackUtilsStatusCode:
 
 Custom/UniqueValidationWithoutIndex:
   Enabled: true
-  Include:
-    - "**/app/models/**/*.rb"
 
 Custom/RailsEnvInModel:
   Enabled: true
   AllowedMethods: []
-  Include:
-    - "**/app/models/**/*.rb"
 
 Custom/ServiceSuperclass:
   Enabled: true
   AllowedClasses: []
-  Include:
-    - "**/app/services/**/*.rb"

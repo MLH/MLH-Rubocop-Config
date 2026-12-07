@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'app_directory'
+
 module RuboCop
   module Cop
     module Custom
@@ -7,6 +9,9 @@ module RuboCop
       # A method named in AllowedMethods may keep the branch it already has.
       class RailsEnvInModel < Base
         include AllowedMethods
+        include AppDirectory
+
+        DIRECTORY = 'app/models'
 
         MSG = 'Models do not branch on Rails.env; move the environment-specific behavior to the service or ' \
               'lib layer the model delegates to.'
