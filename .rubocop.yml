@@ -169,6 +169,7 @@ Custom/RackUtilsStatusCode:
 
 Custom/UniqueValidationWithoutIndex:
   Enabled: true
+  AllowedColumns: []
 
 Custom/RailsEnvInModel:
   Enabled: true

@@ -12,6 +12,7 @@ module RuboCop
       # reads db/schema.rb and checks nothing without one. This one applies the same rule to the
       # tables and unique indexes of a PostgreSQL db/structure.sql, and does nothing without one.
       # A partial unique index counts only when its WHERE leaves out NULLs of an indexed column.
+      # A validation of a column named in AllowedColumns as table.column is left alone.
       #
       # @example
       #   # bad - accounts has no unique index on email
@@ -87,12 +88,24 @@ module RuboCop
           end
         end
 
+        def on_send(node)
+          super unless allowed?(node)
+        end
+
         def external_dependency_checksum
           path = Schema.path
           path && Digest::SHA1.hexdigest(path.read)
         end
 
         private
+
+        def allowed?(node)
+          klass = class_node(node)
+          column = node.first_argument
+          return false unless klass && column.respond_to?(:value)
+
+          cop_config.fetch('AllowedColumns', []).include?("#{table_name(klass)}.#{column.value}")
+        end
 
         def schema
           Schema.load
